@@ -148,7 +148,7 @@ export default function App() {
           <SkyviewKnobs state={state} actions={actions} />
         </div>
 
-        {/* Column 2: the autopilot stack — unit, nav source, controls */}
+        {/* Column 2: the autopilot stack — unit, controls, nav source */}
         <div className="col col-ap">
           <div className="cfg-group device-card">
             <Device variant={variant} state={state} actions={actions} />
@@ -158,8 +158,8 @@ export default function App() {
               <kbd>Enter</kbd> press · <kbd>Backspace</kbd> hold. Familiarization only — not for flight use.
             </p>
           </div>
-          <ConfigPanel state={state} actions={actions} />
           <MasterPanel state={state} actions={actions} />
+          <ConfigPanel state={state} actions={actions} />
         </div>
 
         {/* Column 3: approach plate */}
