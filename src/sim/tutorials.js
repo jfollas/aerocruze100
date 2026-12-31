@@ -17,6 +17,7 @@
 // user drives the real controls and the sim stays authoritative.
 
 import { angleDiff } from './flight.js'
+import { PLANS } from './navplan.js'
 
 // The set of control ids a step may highlight (kept in sync with the data-ctl
 // attributes on the components and the glow rules in styles/tutorial.css).
@@ -58,6 +59,7 @@ function reset(actions, cfg = {}) {
     curAlt: 3000,
     curVS: 0,
     scenarioActive: false,
+    onChart: false,
     approachActive: false,
     windDir: 270,
     windSpd: 0,
@@ -350,7 +352,10 @@ const skyview = {
   init: (a) => {
     // Bug starts at the current altitude and no VS, so the bug-setting steps need
     // a real action (not pre-satisfied) and the later ALT HOLD demo gets a real climb.
-    reset(a, { ...NAV_NONE, groundSpeed: 150, curAlt: 3000, svAltBug: 3000, svVsBug: 0 })
+    // Free flight is plotted from where the later teardrop arrival begins, so the
+    // airplane is on the chart from the first step.
+    const { x: curX, y: curY } = PLANS.UBAYA_TEARDROP[0]
+    reset(a, { ...NAV_NONE, groundSpeed: 150, curAlt: 3000, svAltBug: 3000, svVsBug: 0, onChart: true, curX, curY })
     a.setConfig({ power: 'on' })
   },
   steps: [

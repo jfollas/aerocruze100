@@ -368,3 +368,14 @@ describe('Lesson 4 — Emergencies & safety (playthrough)', () => {
     expect(done('gotcha')).toBe(true)
   })
 })
+
+it('the SkyView lesson plots a moving airplane before any approach is loaded', () => {
+  const sim = makeSim()
+  lessonById('skyview').init(sim.actions)
+  const { onChart, scenarioActive, curX, curY } = sim.get()
+  expect([onChart, scenarioActive]).toEqual([true, false])
+  sim.tick(60) // a minute at 150 kt, no wind
+  expect(Math.hypot(sim.get().curX - curX, sim.get().curY - curY)).toBeCloseTo(2.5, 0)
+  lessonById('startup').init(sim.actions)
+  expect(sim.get().onChart).toBe(false)
+})

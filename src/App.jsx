@@ -153,6 +153,7 @@ export default function App() {
           <div className="cfg-group device-card">
             <Device variant={variant} state={state} actions={actions} />
             <p className="app-foot">
+              Scroll or spin the knob to turn it; hold it in (or <kbd>Shift</kbd>) and turn for fine steps. Keys:{' '}
               <kbd>M</kbd> mode · <kbd>A</kbd> alt · <kbd>←</kbd>/<kbd>→</kbd> twist (<kbd>Shift</kbd> fine) ·
               <kbd>Enter</kbd> press · <kbd>Backspace</kbd> hold. Familiarization only — not for flight use.
             </p>

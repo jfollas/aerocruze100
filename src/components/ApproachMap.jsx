@@ -87,18 +87,22 @@ export default function ApproachMap({ state }) {
 
   let plan = null
   let prof = null
-  if (state.scenarioActive) {
+  if (state.scenarioActive || state.onChart) {
     // plan-view aircraft (georeferenced)
     const { u, v } = worldToChart(state.curX, state.curY)
     const t = toRad(magToTrue(state.curTrack))
     const du = PLAN_CHART.a * Math.sin(t) + PLAN_CHART.b * Math.cos(t)
     const dv = PLAN_CHART.d * Math.sin(t) + PLAN_CHART.e * Math.cos(t)
+    // held at the edge of the plan view (dimmed) once it flies out of it
+    const { left, top, right, bottom } = PLAN_CHART.plan
     plan = {
-      x: clamp(u, 10, W - 10),
-      y: clamp(v, 10, H - 10),
+      x: clamp(u, left, right),
+      y: clamp(v, top, bottom),
       rot: (Math.atan2(du, -dv) * 180) / Math.PI,
-      off: u < 0 || u > W || v < 0 || v > H,
+      off: u < left || u > right || v < top || v > bottom,
     }
+  }
+  if (state.scenarioActive) {
     // profile-section aircraft (interpolated by distance & altitude)
     const dThr = nmBetween({ x: state.curX, y: state.curY }, FIX_XY.RW10)
     prof = {
@@ -117,7 +121,7 @@ export default function ApproachMap({ state }) {
 
   return (
     <div className="apch-map">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="RNAV (GPS) RWY 10 plate">
+      <svg viewBox={PLAN_CHART.view} role="img" aria-label="RNAV (GPS) RWY 10 plate">
         <image href={img} x="0" y="0" width={W} height={H} />
         {/* 700-AGL autopilot floor across the profile section */}
         <line className="apch-floor" x1={PROFILE_CHART.xLeft} y1={floorY} x2={PROFILE_CHART.xRight} y2={floorY} />

@@ -98,8 +98,8 @@ export default function Pfd({ state, actions }) {
 
   // pointer -> viewBox coordinates
   const toSvg = (e) => {
-    const r = svgRef.current.getBoundingClientRect()
-    return { x: ((e.clientX - r.left) / r.width) * VB_W, y: ((e.clientY - r.top) / r.height) * VB_H }
+    // (via the CTM, so it holds when the drawing is letterboxed in its box)
+    return new DOMPoint(e.clientX, e.clientY).matrixTransform(svgRef.current.getScreenCTM().inverse())
   }
   const applyHdg = (p) => {
     const ang = (Math.atan2(p.x - HSI_CX, -(p.y - HSI_CY)) * 180) / Math.PI

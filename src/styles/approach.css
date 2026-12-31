@@ -43,8 +43,8 @@
 }
 .apch-ctrls {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
+  align-items: center;
+  gap: 10px;
 }
 .apch-ctrl-lbl {
   font-size: 0.62rem;
@@ -53,6 +53,8 @@
   color: #8b99ab;
 }
 .apch-select {
+  flex: 1;
+  min-width: 0;
   background: #141a22;
   border: 1px solid #2c3744;
   border-radius: 7px;

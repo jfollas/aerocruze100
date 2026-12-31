@@ -12,6 +12,8 @@ export const PLAN_CHART = {
   src: '1g0-rnav10-full.webp',
   W: 1549,
   H: 2376,
+  view: '10 108 1528 2236', // the printed area, without the page's blank margins
+  plan: { left: 76, top: 549, right: 1466, bottom: 1594 }, // the plan-view frame
   // fit from the fix diamond centres (located via the leg-line intersections,
   // text-free); residuals ~1–2 px
   a: 41.7077,

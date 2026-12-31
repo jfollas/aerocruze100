@@ -1,9 +1,23 @@
-.device {
+/* The stage is the room available to the unit; the frame is the largest box of
+   the unit's shape that fits it; .device is the whole (square) photo, whose
+   blank surround overhangs the frame. */
+.device-stage {
+  display: grid;
+  place-items: center;
+}
+.device-frame {
   position: relative;
   width: 100%;
   max-width: 620px;
+  aspect-ratio: var(--frame-ratio);
+  overflow: hidden; /* the blank surround must not cover neighbouring controls */
+}
+.device {
+  position: absolute;
+  left: var(--photo-left);
+  top: var(--photo-top);
+  width: var(--photo-width);
   aspect-ratio: 1 / 1;
-  margin: 0 auto;
   touch-action: none;
 }
 
@@ -60,16 +74,15 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
   display: grid;
   place-items: center;
+  transition: transform 0.08s;
 }
-.knob-hit:active {
-  cursor: grabbing;
+.knob-hit.pushed {
+  transform: scale(0.93); /* clicked in */
+}
+.knob-hit.pushed .knob-mark {
+  background: rgba(0, 0, 0, 0.28);
 }
 /* a faint tick mark so the user sees the knob turning */
 .knob-mark {
@@ -89,15 +102,12 @@
   border-radius: 3px;
   box-shadow: 0 0 6px rgba(120, 170, 255, 0.8);
 }
-.knob-fine {
-  position: absolute;
-  bottom: -1.6em;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #6fa8ff;
-  letter-spacing: 0.08em;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 1px 6px;
-  border-radius: 4px;
-  pointer-events: none;
+/* fingers get a larger target than the drawn knob */
+@media (pointer: coarse) {
+  .knob-hit::after {
+    content: '';
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+  }
 }

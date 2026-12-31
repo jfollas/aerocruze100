@@ -176,6 +176,10 @@ export function stepFlight(s, dt) {
   const gx = tas * Math.sin(hdgr) + wind.wx
   const gy = tas * Math.cos(hdgr) + wind.wy
   patch.curGS = Math.round(Math.hypot(gx, gy))
+  if (s.onChart) {
+    patch.curX = s.curX + (gx / 3600) * dt
+    patch.curY = s.curY + (gy / 3600) * dt
+  }
   patch.curGT = patch.curGS > 1 ? Math.round(trueToMag(mod360((Math.atan2(gx, gy) * 180) / Math.PI))) : patch.curTrack
   patch.windNow = windAt(s.curAlt - FIELD_ELEV, s.windDir, s.windSpd)
 

@@ -86,6 +86,7 @@ export const initialState = {
   scenarioActive: false,
   scenarioIaf: null, // chosen entry: LEYIR | WUDAT | UBAYA_DIRECT | UBAYA_TEARDROP | UBAYA_PARALLEL
   hilptEntry: null, // UBAYA hold-in-lieu entry: DIRECT | TEARDROP | PARALLEL | null
+  onChart: false, // plot the aircraft's position in free flight (no approach loaded)
   curX: 0, // aircraft position east of the field (nm)
   curY: 0, // aircraft position north of the field (nm)
   activeLeg: 0, // index of the active leg in PLANS[scenarioIaf]
@@ -227,6 +228,7 @@ function keepConfig(s) {
     svVsBug: s.svVsBug,
     scenarioActive: s.scenarioActive,
     scenarioIaf: s.scenarioIaf,
+    onChart: s.onChart,
     curX: s.curX,
     curY: s.curY,
     activeLeg: s.activeLeg,

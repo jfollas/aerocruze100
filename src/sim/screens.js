@@ -55,9 +55,9 @@ function lateralZone(s) {
     case 'GPSS':
       return { text: 'GPSS' }
     case 'ASPEN':
-      return { text: 'ASPEN HDG' }
+      return { text: 'HDG' } // under ASPEN, Fig 6.1.2a
     case 'EXT':
-      return { text: 'EXT HDG' }
+      return { text: 'HDG' } // under EXT, Fig 7.1.2a
     case 'TRK':
     default:
       return { label: 'SEL', value: pad(s.selTrack) }
@@ -87,7 +87,6 @@ export function deriveDisplay(s) {
   // Altimeter sync (§5.1) — matches the two reference photos.
   if (s.screen === 'ALT_SYNC') {
     return {
-      klass: 'lcd-alt-sync',
       topLeft: { header: 'ALT SYNC' },
       vertSet: true,
       topRight: { value: String(Math.round(s.curAlt + s.altDelta)), underline: true },
@@ -108,7 +107,6 @@ export function deriveDisplay(s) {
   // vertical SET prompt in the centre (as on the ALT SYNC page).
   if (s.screen === 'SEL_ALT') {
     const model = {
-      klass: 'lcd-sel-alt',
       topLeft: { header: 'SEL ALT' },
       vertSet: true,
       topRight: { alt: Math.round(s.selAlt), underline: s.cursor === 'altSel' },
@@ -123,10 +121,10 @@ export function deriveDisplay(s) {
   // SkyView mode (Installation Manual §10.2). Header is SKYVIEW; lateral follows
   // the heading bug (SEL) or a flight plan (GPS); the altitude bug shows top-right.
   if (s.lateralMode === 'SKYVIEW') {
-    // Shares the operating-screen layout (lcd-op); lcd-sky tweaks the SVS label
-    // to align with the ALT/SEL right-column left.
-    const model = { klass: 'lcd-op lcd-sky', cursor: s.cursor }
-    model.topLeft = { header: 'SKYVIEW', qual: gpsQual(s) }
+    // The cursor rests under SVS, and trim annunciates as in the other modes
+    // (both per photos of the real unit).
+    const model = { cursor: 'vs' }
+    model.topLeft = { header: 'SKYVIEW', qual: gpsQual(s), trim: s.trim }
     model.bottomLeft =
       s.skyviewCdi === 'flightplan' ? { text: 'GPS' } : { label: 'SEL', value: pad(s.selTrack) }
     if (s.svAltBugSet) model.topRight = { label: 'ALT', alt: Math.round(s.svAltBug) }
@@ -169,8 +167,12 @@ export function deriveDisplay(s) {
     return { elvl: { qual: gpsQual(s), bank: `${b}°`, side, vert: verticalZone(s), cursor: s.cursor } }
   }
 
-  model.klass = 'lcd-op' // engaged operating screen (TRK/GPSS/GPS NAV …), §5.3
+  // Engaged operating screen (TRK/GPSS/GPS NAV …), §5.3
   model.topLeft = { header: 'TRK', qual: gpsQual(s), value: pad(s.curTrack), trim: s.trim }
+  // Following an external heading bug, the source replaces the TRK readout.
+  if (s.lateralMode === 'ASPEN' || s.lateralMode === 'EXT') {
+    model.topLeft = { header: s.lateralMode, word: true, trim: s.trim }
+  }
   model.bottomLeft = lateralZone(s)
 
   if (s.cwsHeld) {

@@ -1,9 +1,0 @@
-/* The LCD font: Fixedsys Excelsior, a square monospaced pixel font that closely
-   approximates the real Aerocruze 100 display. Bundled locally (offline-safe). */
-@font-face {
-  font-family: 'Fixedsys';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('./fonts/fixedsys.woff2') format('woff2');
-}

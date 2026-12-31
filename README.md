@@ -11,8 +11,8 @@ every mode, before flying with the real unit.
 
 - Photo-realistic front panel for **both** physical variants (flat rectangular
   panel and the 2-inch round unit), switchable, sharing one simulation engine.
-- LCD rendered in **Fixedsys Excelsior**, a pixel font that closely approximates
-  the real autopilot display (bundled locally, offline-safe).
+- LCD rendered dot for dot as the real 122×32 matrix, with bitmap fonts sampled
+  from photos of the unit and the handbook's screen captures (`src/lcd/`).
 - A simulated LCD overlaid on the photo's glass, rendering the display states
   described in the *TT-167 Vizion PMA Operating Handbook* (`assets/`):
   power-up, altimeter sync, engage/disengage, lateral modes (TRK / GPS NAV /
@@ -35,8 +35,10 @@ every mode, before flying with the real unit.
 ## Controls
 
 - **MODE / ALT** — click/tap the buttons on the device.
-- **Knob** — drag around its center to twist (CW/CCW); tap to press; hold to
-  disengage. Hold briefly *before* twisting for fine increments.
+- **Knobs** — scroll over a knob, or grab it and spin around its center; click to
+  press. Push and turn (fine steps): hold until the ring goes amber, then spin;
+  or scroll with the button held; or add `Shift`. Hold the autopilot knob
+  without turning to disengage.
 - **Keyboard** — `M` mode · `A` alt · `←`/`→` twist (`Shift` = fine) ·
   `Enter` press · `Backspace` hold/disengage.
 
@@ -54,5 +56,7 @@ npm run build    # static production build in dist/
 - `src/sim/machine.js` — the autopilot state machine (pure reducer). The heart.
 - `src/sim/flight.js` — the light flight model.
 - `src/sim/screens.js` — derives the LCD display model from state.
-- `src/components/` — `Device`, `LcdDisplay`, `Knob`, `ConfigPanel`.
+- `src/lcd/` — bitmap fonts and the renderer that turns that model into dots.
+- `src/input/rotary.js` — the push-and-turn knob gestures, shared by every knob.
+- `src/components/` — `Device`, `LcdDisplay`, `RotaryKnob`, `ConfigPanel`.
 - `assets/` — the operating handbook PDF and the two product photos.

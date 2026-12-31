@@ -8,6 +8,7 @@
   width: 100%;
   max-width: 200px;
   height: auto;
+  overflow: visible; /* the side labels reach past the viewBox */
 }
 
 .navknob-tick {
